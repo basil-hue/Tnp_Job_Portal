@@ -74,18 +74,8 @@ export class UserService {
       throw new Error('You have already applied for this job opening');
     }
 
-    // Optionally update user candidate profile if profile details were edited during application
-    const profileUpdate: CandidateProfileUpdateInput = {};
-    if (data.name !== undefined) profileUpdate.name = data.name;
-    if (data.headline !== undefined) profileUpdate.headline = data.headline;
-    if (data.phone !== undefined) profileUpdate.phone = data.phone;
-    if (data.degree !== undefined) profileUpdate.degree = data.degree;
-    if (data.batch !== undefined) profileUpdate.batch = data.batch;
-    if (data.skills !== undefined) profileUpdate.skills = data.skills;
-
-    if (Object.keys(profileUpdate).length > 0) {
-      await userRepository.updateCandidateProfile(userId, profileUpdate);
-    }
+    // We no longer update the user's main profile when applying for a job,
+    // so that job-specific application data doesn't overwrite their global profile.
 
     const appPayload: {
       userId: string;
